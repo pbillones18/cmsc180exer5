@@ -124,36 +124,87 @@ void *compute_moving_average(void *arg) {
          row < data->end_row;
          row++) {
 
-        double totalMA = 0.0;
-        int count = 0;
+    //     double totalMA = 0.0;
+    //     int count = 0;
 
-        for (int col = 0;
-             col <= data->cols - Q;
-             col++) {
+    //     for (int col = 0;
+    //          col <= data->cols - Q;
+    //          col++) {
 
-            double sum = 0.0;
+    //         double sum = 0.0;
 
-            for (int k = 0; k < Q; k++) {
+    //         for (int k = 0; k < Q; k++) {
 
-                sum += data->matrix[
-                    row * data->cols +
-                    (col + k)
+    //             sum += data->matrix[
+    //                 row * data->cols +
+    //                 (col + k)
+    //             ];
+    //         }
+
+    //         double movingAverage = sum / Q;
+
+    //         totalMA += movingAverage;
+
+    //         count++;
+    //     }
+
+    //     if (count > 0)
+    //         data->partial_p[row] =
+    //             totalMA / count;
+    //     else
+    //         data->partial_p[row] = 0;
+    // }
+    int q =
+ q=(data->cols/2 > (((10*7+6)*data->cols/100 < 3*data->cols/4?(10*7+6)*data->cols/100: 3*data->cols/4)))? data->cols/2 : (((10*7+6)*data->cols/100 < 3*data->cols/4?(10*7+6)*data->cols/100: 3*data->cols/4));
+
+
+for (int row = data->start_row;
+     row < data->end_row;
+     row++) {
+
+    double squared_errors_sum = 0;
+
+    for (int j = q;
+         j < data->cols;
+         j++) {
+
+        double current_ma_sum = 0;
+
+        for (int k = j - q;
+             k <= j - 1;
+             k++) {
+
+            current_ma_sum +=
+                data->matrix[
+                    row * data->cols + k
                 ];
-            }
-
-            double movingAverage = sum / Q;
-
-            totalMA += movingAverage;
-
-            count++;
         }
 
-        if (count > 0)
-            data->partial_p[row] =
-                totalMA / count;
-        else
-            data->partial_p[row] = 0;
+        double ma_estimate =
+            current_ma_sum / q;
+
+        double error =
+
+            (double)data->matrix[
+                row * data->cols + j
+            ]
+
+            -
+
+            ma_estimate;
+
+        squared_errors_sum +=
+            (error * error);
     }
+
+    data->partial_p[row] =
+
+        sqrt(squared_errors_sum)
+
+        /
+
+        (data->cols - q);
+}
 
     pthread_exit(NULL);
 }
@@ -181,14 +232,7 @@ int main(int argc, char *argv[]) {
     srand(time(NULL));
 
     int n = atoi(argv[1]);
-    int temp_calc = (76 * n) / 100;
-    int limit_high = (3 * n) / 4;
-    int limit_low = n / 2;
 
-    int inner_val = (temp_calc < limit_high) ? temp_calc : limit_high;
-    int Q = (limit_low > inner_val) ? limit_low : inner_val;
-    int myPort = atoi(argv[2]);
-    int status = atoi(argv[3]);
 
     /* =====================================================
        READ CONFIG
