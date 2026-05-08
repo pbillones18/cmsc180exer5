@@ -19,11 +19,15 @@ Navigate to the directory containing the source code.
 Compile the program using the following command:
 gcc BILLONES_PG_code.c -o app -lpthreads
 
-Edit the config.txt file with the first row having the value of your n, the second row containing the ip address of your master and its port, and the rest of the rows containing the slaves' ip address and ports
+Edit the config.txt file with the first row having the number of slaves, and the rest of the rows containing the slaves' ip address and ports
 
 Run the program by typing this on your bash terminal:
 ./run.sh
 Then press enter
+
+or open t + 1 terminals and on each type ./a.out <n> <port> <s>
+for example ./a.out 4000 8081 1 for a slave
+./a.out 4000 8080 0 for the master
 
 
 
