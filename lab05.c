@@ -6,7 +6,7 @@
 #include <string.h>
 #include <time.h>
 #include <signal.h>
-
+#include <math.h>
 #include <arpa/inet.h>
 #include <sys/socket.h>
 #include <sys/time.h>
@@ -120,9 +120,9 @@ void *compute_moving_average(void *arg) {
        COMPUTE
     ============================================== */
 
-    for (int row = data->start_row;
-         row < data->end_row;
-         row++) {
+    // for (int row = data->start_row;
+    //      row < data->end_row;
+    //      row++) {
 
     //     double totalMA = 0.0;
     //     int count = 0;
@@ -232,7 +232,8 @@ int main(int argc, char *argv[]) {
     srand(time(NULL));
 
     int n = atoi(argv[1]);
-
+    int myPort = atoi(argv[2]);
+    int status = atoi(argv[3]);
 
     /* =====================================================
        READ CONFIG
